@@ -55,7 +55,8 @@ export default function AboutCard({ desktop, expanded, nav }: { desktop?: boolea
               style={{ color: "rgba(255,255,255,0.88)" }}
             >
               <p>Hey, I'm Meem.</p>
-              <p>I'm a software engineer focused on <em>AI, cloud technologies, and backend engineering</em> — building internal tooling and working on cloud deployments at Kinaxis.</p>
+              <p>I'm a software engineer focused on <em>AI, cloud technologies, and backend engineering</em>.</p>
+              <p>I recently completed a co-op at Kinaxis, where I built agentic systems, developed internal tools, and contributed to cloud deployments.</p>
               <p>Before that, I was building an automated testing framework and automating manual workflows at Environment and Climate Change Canada.</p>
               <p>Outside of work, I spend most of my time playing and watching soccer, mixed martial arts, and building new projects.
 

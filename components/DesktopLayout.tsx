@@ -18,11 +18,9 @@ const CARD_MAP: Record<string, CardComp> = {
 
 // ─── Stack geometry ────────────────────────────────────────────────────────────
 
-// Keep the desktop wallet generous: the reference layout uses a third of the
-// screen for navigation, with cards that are easy to scan at a glance.
-const PEEK       = 128;
+const PEEK       = 90;
 const FRONT_SHOW = 64;
-const FACE_H     = 400;
+const FACE_H     = 290;
 const stackH     = (CARDS.length - 1) * PEEK + FRONT_SHOW + FACE_H;
 
 // ─── Left column: NavCard ──────────────────────────────────────────────────────
@@ -66,8 +64,8 @@ function NavCard({
       transition={{ type: "spring", stiffness: 400, damping: 30 }}
       onClick={onClick}
     >
-      <div data-desktop-nav className="w-full pointer-events-none" style={{ height: FACE_H }}>
-        {(() => { const C = CARD_MAP[id]; return C ? <C nav /> : null; })()}
+      <div className="w-full pointer-events-none" style={{ height: FACE_H }}>
+        {(() => { const C = CARD_MAP[id]; return C ? <C /> : null; })()}
       </div>
     </motion.button>
   );
@@ -88,7 +86,7 @@ export default function DesktopLayout({ activeCard, onCardSelect }: DesktopLayou
   useEffect(() => {
     const el = stackAreaRef.current;
     if (!el) return;
-    const update = () => setStackScale(Math.min(1, (el.clientHeight - 24) / stackH));
+    const update = () => setStackScale(Math.max(0, Math.min(1, (el.clientHeight - 24) / stackH)));
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
@@ -109,18 +107,18 @@ export default function DesktopLayout({ activeCard, onCardSelect }: DesktopLayou
         style={{ background: theme.dominantBg }}
       />
 
-      <div className="relative z-10 w-full h-full grid overflow-hidden" style={{ gridTemplateColumns: "minmax(340px, 34%) 1fr" }}>
+      <div className="relative z-10 w-full h-full grid overflow-hidden" style={{ gridTemplateColumns: "480px 1fr" }}>
 
-        <div className="border-r flex flex-col overflow-hidden" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
-          <div className="h-[120px] flex items-end px-[52px] pb-[18px] flex-shrink-0">
+        <div className="min-h-0 border-r flex flex-col overflow-hidden" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
+          <div className="flex items-end pb-4 pt-24 flex-shrink-0" style={{ paddingLeft: 24 + 216 * (1 - stackScale), paddingRight: 24 }}>
             <div style={{ fontFamily: "var(--font-geist-sans)" }}>
-              <p className="text-white text-[48px] font-bold tracking-tight leading-none">Welcome!</p>
-              <p className="text-white/60 text-[18px] font-medium leading-tight mt-1">Press a card to learn more about me</p>
+              <p className="text-white text-[36px] font-bold tracking-tight leading-tight">Welcome!</p>
+              <p className="text-white/60 text-[15px] font-medium leading-tight">Press a card to learn more about me</p>
             </div>
           </div>
 
-          <div className="flex-1 flex items-center justify-center px-10 pb-5" ref={stackAreaRef}>
-            <div className="relative w-full" style={{ height: stackH, transform: `scale(${stackScale})`, transformOrigin: "center center" }}>
+          <div className="min-h-0 flex-1 flex items-center justify-center px-6 pb-6" ref={stackAreaRef}>
+            <div className="relative w-full shrink-0" style={{ height: stackH, transform: `scale(${stackScale})`, transformOrigin: "center center" }}>
               {CARDS.map((card, index) => (
                 <NavCard
                   key={card.id}
@@ -134,7 +132,7 @@ export default function DesktopLayout({ activeCard, onCardSelect }: DesktopLayou
           </div>
         </div>
 
-        <div className="flex flex-col overflow-hidden p-5">
+        <div className="flex flex-col overflow-hidden p-4">
           <div className="flex-1 relative overflow-hidden rounded-3xl">
             <AnimatePresence mode="wait">
               <motion.div

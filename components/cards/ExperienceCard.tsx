@@ -17,8 +17,8 @@ interface Transaction {
 }
 
 export const TRANSACTIONS: Transaction[] = [
-  { logo: "/experience/kinaxis.png",      company: "Kinaxis",              role: "Software Engineer Intern",          stack: "Supply Chain Management",                 date: "Current",   current: true, href: "https://www.linkedin.com/company/kinaxis/" },
-  { logo: "/experience/canada.png",       company: "Government of Canada", role: "Automation Engineer Intern",         stack: "Environment and Climate Change Canada",   date: "2024–2025", href: "https://www.linkedin.com/company/environment-canada/" },
+  { logo: "/experience/kinaxis.png",      company: "Kinaxis",              role: "Software Engineer Intern",          stack: "Supply Chain Management",                 date: "Jan 2026 - Dec 2026", href: "https://www.linkedin.com/company/kinaxis/" },
+  { logo: "/experience/canada.png",       company: "Government of Canada", role: "Automation Engineer Intern",         stack: "Environment and Climate Change Canada",   date: "May 2024 - Dec 2025", href: "https://www.linkedin.com/company/environment-canada/" },
 ];
 
 function OceanLandscape() {
