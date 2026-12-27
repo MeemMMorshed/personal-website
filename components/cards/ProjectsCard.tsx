@@ -21,6 +21,7 @@ export const PROJECTS: Project[] = [
   { icon: CreditCard, logo: "/projects/payflow.svg", name: "PayFlow", description: "A simulated distributed payments platform with account and ledger services", tech: "Java · Spring Boot · PostgreSQL · Maven · Docker", href: "https://github.com/MeemMMorshed/PayFlow" },
   { icon: BookOpen, logo: "/projects/openlecture.svg", name: "Open Lecture", description: "Real-time lecture hall discovery web application", tech: "Java · Spring Boot · React · PostgreSQL · Kafka", href: "https://github.com/MeemMMorshed/open-lecture" },
   { icon: Trophy, logo: "/projects/plwebsite.svg", name: "PLWebsite", description: "Full-stack Premier League site with scraped league data", tech: "React · JavaScript · Spring Boot · Java · PostgreSQL", href: "https://github.com/MeemMMorshed/PLWebsite" },
+  { icon: Bot, logo: "/projects/job-finding-bot.svg", name: "Job Finding Bot", description: "Finds Ontario tech roles and emails personalized job digests", tech: "Python · SQLite · Docker · Gmail SMTP", href: "https://github.com/MeemMMorshed/Job-Finding-Bot" },
   { icon: Code2, logo: "/projects/skyfall.svg", name: "SkyFall", description: "Android game published in 2023 - repository contains recovered source", tech: "Java · Android", href: "https://github.com/MeemMMorshed/SkyFall" },
 ];
 
