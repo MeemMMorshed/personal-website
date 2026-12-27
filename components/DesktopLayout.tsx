@@ -18,10 +18,8 @@ const CARD_MAP: Record<string, CardComp> = {
 
 // ─── Stack geometry ────────────────────────────────────────────────────────────
 
-const PEEK       = 90;
-const FRONT_SHOW = 64;
-const FACE_H     = 290;
-const stackH     = (CARDS.length - 1) * PEEK + FRONT_SHOW + FACE_H;
+const PEEK_RATIO = 0.225;
+const FACE_RATIO = 0.6875;
 
 // ─── Left column: NavCard ──────────────────────────────────────────────────────
 
@@ -29,27 +27,31 @@ function NavCard({
   id,
   index,
   activeIndex,
+  peek,
+  faceHeight,
   onClick,
 }: {
   id: string;
   index: number;
   activeIndex: number;
+  peek: number;
+  faceHeight: number;
   onClick: () => void;
 }) {
   const isActive = index === activeIndex;
   const [hovered, setHovered] = useState(false);
 
   const targetTop = isActive
-    ? (CARDS.length - 1) * PEEK
+    ? (CARDS.length - 1) * peek
     : index > activeIndex
-    ? (index - 1) * PEEK
-    : index * PEEK;
+    ? (index - 1) * peek
+    : index * peek;
 
   return (
     <motion.button
       className="absolute left-0 right-0 overflow-hidden rounded-2xl cursor-pointer text-left focus:outline-none"
       style={{
-        height: FACE_H,
+        height: faceHeight,
         zIndex: isActive ? CARDS.length + 2 : index + 1,
       }}
       animate={{
@@ -64,7 +66,7 @@ function NavCard({
       transition={{ type: "spring", stiffness: 400, damping: 30 }}
       onClick={onClick}
     >
-      <div className="w-full pointer-events-none" style={{ height: FACE_H }}>
+      <div className="w-full pointer-events-none" style={{ height: faceHeight }}>
         {(() => { const C = CARD_MAP[id]; return C ? <C /> : null; })()}
       </div>
     </motion.button>
@@ -83,10 +85,17 @@ export default function DesktopLayout({ activeCard, onCardSelect }: DesktopLayou
 
   const stackAreaRef = useRef<HTMLDivElement>(null);
   const [stackScale, setStackScale] = useState(1);
+  const [geometry, setGeometry] = useState({ peek: 180, faceHeight: 550, stackHeight: 1090 });
   useEffect(() => {
     const el = stackAreaRef.current;
     if (!el) return;
-    const update = () => setStackScale(Math.max(0, Math.min(1, (el.clientHeight - 24) / stackH)));
+    const update = () => {
+      const faceHeight = el.clientWidth * FACE_RATIO;
+      const peek = el.clientWidth * PEEK_RATIO;
+      const stackHeight = (CARDS.length - 1) * peek + faceHeight;
+      setGeometry({ peek, faceHeight, stackHeight });
+      setStackScale(Math.min(1, Math.max(0, (el.clientHeight - 24) / stackHeight)));
+    };
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
@@ -107,24 +116,26 @@ export default function DesktopLayout({ activeCard, onCardSelect }: DesktopLayou
         style={{ background: theme.dominantBg }}
       />
 
-      <div className="relative z-10 w-full h-full grid overflow-hidden" style={{ gridTemplateColumns: "480px 1fr" }}>
+      <div className="relative z-10 w-full h-full grid overflow-hidden" style={{ gridTemplateColumns: "33.2% 1fr" }}>
 
         <div className="min-h-0 border-r flex flex-col overflow-hidden" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
-          <div className="flex items-end pb-4 pt-24 flex-shrink-0" style={{ paddingLeft: 24 + 216 * (1 - stackScale), paddingRight: 24 }}>
+          <div className="flex items-end pb-4 pt-[5.8vh] flex-shrink-0" style={{ paddingLeft: "10%", paddingRight: "8.2%" }}>
             <div style={{ fontFamily: "var(--font-geist-sans)" }}>
-              <p className="text-white text-[36px] font-bold tracking-tight leading-tight">Welcome!</p>
-              <p className="text-white/60 text-[15px] font-medium leading-tight">Press a card to learn more about me</p>
+              <p className="text-white text-[clamp(32px,2.5vw,72px)] font-bold tracking-tight leading-tight">Welcome!</p>
+              <p className="text-white/60 text-[clamp(16px,1.1vw,32px)] font-medium leading-tight">Press a card to learn more about me</p>
             </div>
           </div>
 
-          <div className="min-h-0 flex-1 flex items-center justify-center px-6 pb-6" ref={stackAreaRef}>
-            <div className="relative w-full shrink-0" style={{ height: stackH, transform: `scale(${stackScale})`, transformOrigin: "center center" }}>
+          <div className="min-h-0 flex-1 flex items-center justify-center px-[8.2%] pb-[5.5vh]" ref={stackAreaRef}>
+            <div className="relative w-full shrink-0" style={{ height: geometry.stackHeight, transform: `scale(1, ${stackScale})`, transformOrigin: "center center" }}>
               {CARDS.map((card, index) => (
                 <NavCard
                   key={card.id}
                   id={card.id}
                   index={index}
                   activeIndex={activeIndex}
+                  peek={geometry.peek}
+                  faceHeight={geometry.faceHeight}
                   onClick={() => onCardSelect(card.id)}
                 />
               ))}
@@ -132,8 +143,8 @@ export default function DesktopLayout({ activeCard, onCardSelect }: DesktopLayou
           </div>
         </div>
 
-        <div className="flex flex-col overflow-hidden p-4">
-          <div className="flex-1 relative overflow-hidden rounded-3xl">
+        <div className="flex flex-col overflow-hidden p-[clamp(20px,1.1vw,40px)]">
+          <div className="flex-1 relative overflow-hidden rounded-[clamp(24px,1.7vw,48px)]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeCard}
