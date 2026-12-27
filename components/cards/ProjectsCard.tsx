@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Code2 } from "lucide-react";
+import { ArrowUpRight, BookOpen, Bot, Code2, CreditCard, Layers, Trophy } from "lucide-react";
 import { ID_THEMES, SCROLL_MASK_MOBILE, SCROLL_MASK_DESKTOP } from "../idThemes";
 
 const theme = ID_THEMES.projects;
@@ -15,24 +15,12 @@ interface Project {
 }
 
 export const PROJECTS: Project[] = [
-  { icon: Code2, logo: "/projects/pointsoptimizer.png",     name: "Points Optimizer ⭐",      description: "AI Credit Card Points Optimizer",                            tech: "Kotlin, Next.js (TypeScript), PostgreSQL, Gemini Flash", href: "https://www.linkedin.com/posts/radhey-patel-_most-of-us-use-credit-cards-that-dont-actually-activity-7449541890422489088-LjLC?utm_source=share&utm_medium=member_desktop&rcm=ACoAADvE724Bs3MbkG650lKiVaEA_BbmCaWxikY" },
-  { icon: Code2, logo: "/projects/statements.png",                name: "Credit Statement Wrapped",         description: "\"Spotify Wrapped\" credit statement analyzer", tech: "Go, Next.js (TypeScript), PostgreSQL, Gemini Flash",            href: "https://github.com/yehdar/Credit-Card-Statement-Processor"            },
-  { icon: Code2, logo: "/projects/lsc.png",                name: "lascongress.ca",         description: "YorkU Eng. Student Gov. Website", tech: "React (JavaScript)",            href: "https://github.com/lascongress/lascongress.github.io"            },
-  { icon: Code2, logo: "/projects/aws.png",                name: "Polyglot",               description: "Serverless Machine Code Translator",                   tech: "Python, AWS",     href: "https://github.com/Yehdar/Polyglot"                              },
-  { icon: Code2, logo: "/projects/emailaddressvalidator.png", name: "Email Address Validator", description: "CLI Tool to Validate Emails",                                 tech: "Go",           href: "https://github.com/The-Golang-Way/Email-Address-Validator"       },
-  { icon: Code2, logo: "/projects/hermes.png",             name: "Hermes",                 description: "LAN Chat Application",                                    tech: "Python",           href: "https://github.com/Yehdar/hermes"                 },
-  { icon: Code2, logo: "/projects/steady.png",             name: "Steady",                 description: "JIRA Clone (backend-only)",                                                  tech: "Python, Flask, React (TypeScript), PostgreSQL, Docker",           href: "https://github.com/Yehdar/steady"                 },
-  { icon: Code2, logo: "/projects/google.png",             name: "Google Photos Script",   description: "Script to Modify Google Photos",            tech: "Python",           href: "https://github.com/Yehdar/google-photos-script"                 },
-  { icon: Code2, logo: "/projects/watchdogs.png",          name: "Watchdogs",              description: "Serverless Streaming Application",                                tech: "Go,  JavaScript, AWS",           href: "https://github.com/Yehdar/watchdogs"                 },
-  { icon: Code2, logo: "/projects/overseer.png",           name: "Overseer",               description: "CPU Monitoring Tool",                                tech: "Python, Flask, JavaScript, AWS, Docker",           href: "https://github.com/Yehdar/overseer"                 },
-  { icon: Code2, logo: "/projects/vaultmonster.png",       name: "Vault Monster",          description: "File Storage System",                                tech: "React (TypeScript), Go",           href: "https://github.com/Yehdar/vaultmonster"                 },
-  { icon: Code2, logo: "/projects/broblox.png",            name: "Broblox",                description: "Turn-based Strategy Game",                                tech: "JavaScript, HTML, CSS",           href: "https://github.com/Yehdar/broblox"                 },
-  { icon: Code2, logo: "/projects/raincheck.png",          name: "Rain Check",             description: "CLI Tool to Check Weather",                                tech: "Go",           href: "https://github.com/The-Golang-Way/raincheck"                 },
-  { icon: Code2, logo: "/projects/remindme.png",           name: "Remind Me",              description: "CLI Tool to Set Reminders",                                tech: "Go",           href: "https://github.com/The-Golang-Way/remindme"                 },
-  { icon: Code2, logo: "/projects/stream.png",             name: "Stream",                 description: "Live Streaming Application",                                tech: "Rust",           href: "https://github.com/Yehdar/stream"                 },
-  { icon: Code2, logo: "/projects/kanine.png",             name: "Kanine",                 description: "NMAP Clone",                                tech: "Rust",           href: "https://github.com/Yehdar/kanine"                 },
-  { icon: Code2, logo: "/projects/sentient.png",           name: "Sentient",               description: "Browser From Scratch",                                tech: "Rust",           href: "https://github.com/Yehdar/sentient"                 },
-  { icon: Code2, logo: "/projects/slither.jpeg",           name: "Slither",                description: "Web Crawler",                                tech: "Rust",           href: "https://github.com/Yehdar/slither"                 },
+  { icon: Bot, logo: "/projects/aios.svg", name: "AIOS", description: "Go-based runtime for scheduling and managing autonomous agents", tech: "Go · Python · gRPC · React", href: "https://github.com/MeemMMorshed/AIOS" },
+  { icon: Layers, logo: "/projects/trading-card-agent.svg", name: "Trading Card Agent", description: "Finds Pokémon cards on Facebook Marketplace and negotiates with sellers", tech: "Python · FastAPI · LangGraph · PostgreSQL · Redis · React", href: "https://github.com/MeemMMorshed/Trading-Card-Agent" },
+  { icon: CreditCard, logo: "/projects/payflow.svg", name: "PayFlow", description: "A simulated distributed payments platform with account and ledger services", tech: "Java · Spring Boot · PostgreSQL · Maven · Docker", href: "https://github.com/MeemMMorshed/PayFlow" },
+  { icon: BookOpen, logo: "/projects/openlecture.svg", name: "Open Lecture", description: "Real-time lecture hall discovery web application", tech: "Java · Spring Boot · React · PostgreSQL · Kafka", href: "https://github.com/MeemMMorshed/open-lecture" },
+  { icon: Trophy, logo: "/projects/plwebsite.svg", name: "PLWebsite", description: "Full-stack Premier League site with scraped league data", tech: "React · JavaScript · Spring Boot · Java · PostgreSQL", href: "https://github.com/MeemMMorshed/PLWebsite" },
+  { icon: Code2, logo: "/projects/skyfall.svg", name: "SkyFall", description: "Android game published in 2023 - repository contains recovered source", tech: "Java · Android", href: "https://github.com/MeemMMorshed/SkyFall" },
 ];
 
 
@@ -83,28 +71,28 @@ function ProjectRow({ icon: Icon, logo, name, description, tech, href, desktop, 
       rel="noopener noreferrer"
       onClick={(e) => e.stopPropagation()}
       className={`flex items-center border-b-2 last:border-0 group active:scale-[0.98] px-3 rounded-none transition-all cursor-pointer
-        ${desktop ? "py-7 gap-5" : "py-5 gap-4"}`}
+        ${desktop ? "py-5 gap-5" : "py-5 gap-4"}`}
       style={{ borderColor: theme.rowBorder }}
       onMouseEnter={desktop ? (e) => { e.currentTarget.style.background = "rgba(255,255,255,0.08)"; } : undefined}
       onMouseLeave={desktop ? (e) => { e.currentTarget.style.background = ""; } : undefined}
     >
       <div
-        className={`shrink-0 overflow-hidden flex items-center justify-center ${logo ? (desktop ? "w-32 h-20" : "w-24 h-16") : (desktop ? "w-12 h-12" : "w-10 h-10")}`}
+        className={`shrink-0 overflow-hidden flex items-center justify-center ${logo ? (desktop ? "w-32 h-20" : "w-24 h-16") : (desktop ? "w-16 h-16" : "w-10 h-10")}`}
         style={{ background: "rgba(255,255,255,0.07)" }}
       >
         {logo
           // eslint-disable-next-line @next/next/no-img-element
-          ? <img src={logo} alt={name} className="w-full h-full object-cover object-top" />
-          : <Icon size={desktop ? 20 : 17} style={{ color: theme.rowIconColor }} strokeWidth={1.8} />
+          ? <img src={logo} alt={`${name} project icon`} className="w-full h-full object-contain p-1.5" />
+          : <Icon size={desktop ? 26 : 17} style={{ color: theme.rowIconColor }} strokeWidth={1.8} />
         }
       </div>
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-1.5">
-          <p className={`font-semibold leading-tight truncate ${desktop ? "text-[22px]" : "text-sm"}`} style={{ color: theme.rowText }}>{name}</p>
+          <p className={`font-semibold leading-tight truncate ${desktop ? "text-[20px]" : "text-sm"}`} style={{ color: theme.rowText }}>{name}</p>
           <ArrowUpRight size={13} className="shrink-0 text-white/40 ml-auto" strokeWidth={2} />
         </div>
-        <p className={`leading-snug truncate mt-0.5 ${desktop ? "text-[19px]" : "text-xs"}`} style={{ color: "rgba(255,255,255,0.86)" }}>{description}</p>
-        <p className={`leading-snug truncate mt-0.5 ${desktop ? "text-[17px]" : "text-[11px]"}`} style={{ color: "rgba(255,255,255,0.78)" }}>{tech}</p>
+        <p className={`leading-snug truncate mt-0.5 ${desktop ? "text-[16px]" : "text-xs"}`} style={{ color: "rgba(255,255,255,0.86)" }}>{description}</p>
+        <p className={`leading-snug truncate mt-0.5 ${desktop ? "text-[14px]" : "text-[11px]"}`} style={{ color: "rgba(255,255,255,0.78)" }}>{tech}</p>
       </div>
     </a>
   );
