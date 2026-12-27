@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="12" y1="4" x2="307" y2="197" gradientUnits="userSpaceOnUse"><stop stop-color="#172b4d"/><stop offset="1" stop-color="#0e5360"/></linearGradient>
+    <linearGradient id="accent" x1="122" y1="58" x2="200" y2="146" gradientUnits="userSpaceOnUse"><stop stop-color="#a5f3fc"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+  </defs>
+  <rect width="320" height="200" rx="24" fill="url(#bg)"/>
+  <circle cx="160" cy="100" r="65" fill="#0f172a" fill-opacity=".34" stroke="#67e8f9" stroke-opacity=".42" stroke-width="3"/>
+  <path d="M58 76h34m136 48h34M58 124h34m136-48h34" stroke="#67e8f9" stroke-opacity=".62" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="58" cy="76" r="5" fill="#67e8f9"/><circle cx="262" cy="76" r="5" fill="#67e8f9"/><circle cx="58" cy="124" r="5" fill="#67e8f9"/><circle cx="262" cy="124" r="5" fill="#67e8f9"/>
+    <circle cx="160" cy="100" r="31" fill="#16445a" stroke="url(#accent)" stroke-width="4"/><path d="m160 83 12 9-5 15h-14l-5-15 12-9Zm-12 9-13-2m37 2 13-2m-32 17-7 13m23-13 7 13m-17-39V70" stroke="#cffafe" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
