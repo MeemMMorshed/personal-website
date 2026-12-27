@@ -28,3 +28,7 @@ body {
 .card-scrollbar::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.45);
 }
+ :root {
+  --font-geist-sans: Arial, Helvetica, sans-serif;
+}
+

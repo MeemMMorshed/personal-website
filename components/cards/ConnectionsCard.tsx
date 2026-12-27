@@ -2,6 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { ID_THEMES, SCROLL_MASK_MOBILE, SCROLL_MASK_DESKTOP } from "../idThemes";
+import { publicAsset } from "../publicAsset";
 
 const theme = ID_THEMES.connections;
 
@@ -23,7 +24,7 @@ function MountainLandscape() {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src="/cards/yeti.png"
+      src={publicAsset("/cards/yeti.png")}
       alt=""
       aria-hidden
       className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "center 90%" }}
@@ -77,7 +78,7 @@ function LinkRow({ icon: Icon, logo, label, handle, href, desktop }: Link & { de
       >
         {logo
           // eslint-disable-next-line @next/next/no-img-element
-          ? <img src={logo} alt={label} className="w-full h-full object-contain" />
+          ? <img src={publicAsset(logo)} alt={label} className="w-full h-full object-contain" />
           : Icon && <Icon className={desktop ? "w-6 h-6" : "w-[17px] h-[17px]"} style={{ color: theme.rowIconColor }} />
         }
       </div>

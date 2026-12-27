@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, BookOpen, Bot, Code2, CreditCard, Layers, Trophy } from "lucide-react";
 import { ID_THEMES, SCROLL_MASK_MOBILE, SCROLL_MASK_DESKTOP } from "../idThemes";
+import { publicAsset } from "../publicAsset";
 
 const theme = ID_THEMES.projects;
 
@@ -30,7 +31,7 @@ function SpaceLandscape() {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src="/cards/pirates.png"
+      src={publicAsset("/cards/pirates.png")}
       alt=""
       aria-hidden
       className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "center 70%" }}
@@ -82,7 +83,7 @@ function ProjectRow({ icon: Icon, logo, name, description, tech, href, desktop, 
       >
         {logo
           // eslint-disable-next-line @next/next/no-img-element
-          ? <img src={logo} alt={`${name} project icon`} className="w-full h-full object-contain p-1.5" />
+          ? <img src={publicAsset(logo)} alt={`${name} project icon`} className="w-full h-full object-contain p-1.5" />
           : <Icon size={desktop ? 26 : 17} style={{ color: theme.rowIconColor }} strokeWidth={1.8} />
         }
       </div>

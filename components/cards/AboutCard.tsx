@@ -1,6 +1,7 @@
 "use client";
 
 import { ID_THEMES, SCROLL_MASK_MOBILE, SCROLL_MASK_DESKTOP } from "../idThemes";
+import { publicAsset } from "../publicAsset";
 
 const theme = ID_THEMES.about;
 
@@ -8,7 +9,7 @@ function TorontoLandscape() {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src="/cards/toronto.png"
+      src={publicAsset("/cards/toronto.png")}
       alt=""
       aria-hidden
       className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "center 25%" }}

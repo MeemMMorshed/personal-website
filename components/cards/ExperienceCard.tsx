@@ -2,6 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { ID_THEMES, SCROLL_MASK_MOBILE, SCROLL_MASK_DESKTOP } from "../idThemes";
+import { publicAsset } from "../publicAsset";
 
 const theme = ID_THEMES.experience;
 
@@ -25,7 +26,7 @@ function OceanLandscape() {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src="/cards/space.png"
+      src={publicAsset("/cards/space.png")}
       alt=""
       aria-hidden
       className="absolute inset-0 w-full h-full object-cover"
@@ -82,7 +83,7 @@ function TransactionRow({
       >
         {logo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={logo} alt={company} className="w-full h-full object-contain" />
+          <img src={publicAsset(logo)} alt={company} className="w-full h-full object-contain" />
         ) : (
           <span className="w-full h-full flex items-center justify-center text-2xl font-bold text-white/90">{initials}</span>
         )}
